@@ -1,0 +1,21 @@
+cp /project/physical_design/constraint.sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/1_2_yosys.sdc
+touch -r /project/physical_design/constraint.sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/1_2_yosys.sdc
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 1_synth synth_odb
+Running synth_odb.tcl, stage 1_synth
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+link_design axi4_lite_slave
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/1_2_yosys.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+eliminate_dead_logic
+Removed 0 unused instances and 0 unused nets.
+Design area 30807 um^2 100% utilization.
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/1_synth.sdc
+write_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/1_synth.odb
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:00.37[h:]min:sec. CPU time: user 0.31 sys 0.06 (99%). Peak memory: 111660KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_synth                .odb          0        0     1.00      109 bbfb1ddf0f
+1_synth                .sdc                                       c7b3bcb04e

@@ -1,0 +1,126 @@
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_1_floorplan floorplan
+Running floorplan.tcl, stage 2_1_floorplan
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/1_synth.odb
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/1_synth.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/global_connect.tcl
+global_connect
+Master sky130_ef_sc_hd__decap_12 is loaded but not used in the design
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+number instances in verilog is 2257
+initialize_floorplan -utilization 40 -aspect_ratio 1.0 -core_space 1.0 -site unithd
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.380, 2.720).
+[INFO IFP-0001] Added 101 rows of 602 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 279.520 279.520 ) um
+[INFO IFP-0101] Core BBox: (  1.380  2.720 ) ( 278.300 277.440 ) um
+[INFO IFP-0102] Core area:                        76075.462 um^2
+[INFO IFP-0103] Total instances area:             30807.046 um^2
+[INFO IFP-0104] Effective utilization:                0.405
+[INFO IFP-0105] Number of instances:                   2257
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/make_tracks.tcl
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/fastroute.tcl
+set_dont_use "sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow_bleeder_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_16 sky130_fd_sc_hd__lpflow_clkbufkapwr_2 sky130_fd_sc_hd__lpflow_clkbufkapwr_4 sky130_fd_sc_hd__lpflow_clkbufkapwr_8 sky130_fd_sc_hd__lpflow_clkinvkapwr_1 sky130_fd_sc_hd__lpflow_clkinvkapwr_16 sky130_fd_sc_hd__lpflow_clkinvkapwr_2 sky130_fd_sc_hd__lpflow_clkinvkapwr_4 sky130_fd_sc_hd__lpflow_clkinvkapwr_8 sky130_fd_sc_hd__lpflow_decapkapwr_12 sky130_fd_sc_hd__lpflow_decapkapwr_3 sky130_fd_sc_hd__lpflow_decapkapwr_4 sky130_fd_sc_hd__lpflow_decapkapwr_6 sky130_fd_sc_hd__lpflow_decapkapwr_8 sky130_fd_sc_hd__lpflow_inputiso0n_1 sky130_fd_sc_hd__lpflow_inputiso0p_1 sky130_fd_sc_hd__lpflow_inputiso1n_1 sky130_fd_sc_hd__lpflow_inputiso1p_1 sky130_fd_sc_hd__lpflow_inputisolatch_1 sky130_fd_sc_hd__lpflow_isobufsrc_1 sky130_fd_sc_hd__lpflow_isobufsrc_16 sky130_fd_sc_hd__lpflow_isobufsrc_2 sky130_fd_sc_hd__lpflow_isobufsrc_4 sky130_fd_sc_hd__lpflow_isobufsrc_8 sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4"
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/LO
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/HI
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.09s
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (pF/um)
+------------------------------------------------
+       li1 |        7.18e-02 |         1.50e-04
+      met1 |        1.21e-03 |         1.72e-04
+      met2 |        1.22e-03 |         1.36e-04
+      met3 |        1.66e-04 |         2.15e-04
+      met4 |        1.68e-04 |         1.48e-04
+      met5 |        1.84e-05 |         1.54e-04
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      mcon |       9.25e-03 
+       via |       4.50e-03 
+      via2 |       3.37e-03 
+      via3 |       3.77e-04 
+      via4 |       5.80e-06 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 30807 um^2 40% utilization.
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_1_floorplan.sdc
+write_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_1_floorplan.odb
+Elapsed time: 0:00.63[h:]min:sec. CPU time: user 0.57 sys 0.09 (104%). Peak memory: 147816KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          0        1     1.05      144 772a6c943e
+2_1_floorplan          .sdc                                       c7b3bcb04e
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_2_floorplan_macro macro_place
+Running macro_place.tcl, stage 2_2_floorplan_macro
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_1_floorplan.odb
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_1_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+No macros found: Skipping macro_placement
+Design area 30807 um^2 40% utilization.
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_2_floorplan_macro.sdc
+write_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_2_floorplan_macro.odb
+Elapsed time: 0:00.26[h:]min:sec. CPU time: user 0.20 sys 0.06 (98%). Peak memory: 106796KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_2_floorplan_macro    .odb          0        0     1.00      104 772a6c943e
+2_2_floorplan_macro    .sdc                                       c7b3bcb04e
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_3_floorplan_tapcell tapcell
+Running tapcell.tcl, stage 2_3_floorplan_tapcell
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_2_floorplan_macro.odb
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_2_floorplan_macro.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[INFO TAP-0005] Inserted 1030 tapcells.
+Design area 32096 um^2 42% utilization.
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_3_floorplan_tapcell.sdc
+write_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_3_floorplan_tapcell.odb
+Elapsed time: 0:00.27[h:]min:sec. CPU time: user 0.20 sys 0.06 (98%). Peak memory: 107432KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_3_floorplan_tapcell  .odb          0        0     0.96      104 67ab639e14
+2_3_floorplan_tapcell  .sdc                                       c7b3bcb04e
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_4_floorplan_pdn pdn
+Running pdn.tcl, stage 2_4_floorplan_pdn
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_3_floorplan_tapcell.odb
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_3_floorplan_tapcell.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_1).
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.02s
+check_placement -fixed -verbose
+Design area 32096 um^2 42% utilization.
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_4_floorplan_pdn.sdc
+write_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_4_floorplan_pdn.odb
+Elapsed time: 0:00.30[h:]min:sec. CPU time: user 0.23 sys 0.06 (98%). Peak memory: 115332KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_4_floorplan_pdn      .odb          0        0     0.97      112 2170362753
+2_4_floorplan_pdn      .sdc                                       c7b3bcb04e
+cp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_4_floorplan_pdn.sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_floorplan.sdc
+cp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_4_floorplan_pdn.odb /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/2_floorplan.odb

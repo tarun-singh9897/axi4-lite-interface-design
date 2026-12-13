@@ -1,0 +1,404 @@
+$date
+	Sat Dec 12 22:58:45 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module axi_reset_tb $end
+$var wire 1 ! S_AXI_WREADY $end
+$var wire 1 " S_AXI_RVALID $end
+$var wire 2 # S_AXI_RRESP [1:0] $end
+$var wire 32 $ S_AXI_RDATA [31:0] $end
+$var wire 1 % S_AXI_BVALID $end
+$var wire 2 & S_AXI_BRESP [1:0] $end
+$var wire 1 ' S_AXI_AWREADY $end
+$var wire 1 ( S_AXI_ARREADY $end
+$var reg 1 ) ACLK $end
+$var reg 1 * ARESETn $end
+$var reg 32 + S_AXI_ARADDR [31:0] $end
+$var reg 1 , S_AXI_ARVALID $end
+$var reg 32 - S_AXI_AWADDR [31:0] $end
+$var reg 1 . S_AXI_AWVALID $end
+$var reg 1 / S_AXI_BREADY $end
+$var reg 1 0 S_AXI_RREADY $end
+$var reg 32 1 S_AXI_WDATA [31:0] $end
+$var reg 4 2 S_AXI_WSTRB [3:0] $end
+$var reg 1 3 S_AXI_WVALID $end
+$scope module dut $end
+$var wire 1 ) ACLK $end
+$var wire 1 * ARESETn $end
+$var wire 32 4 S_AXI_ARADDR [31:0] $end
+$var wire 1 , S_AXI_ARVALID $end
+$var wire 32 5 S_AXI_AWADDR [31:0] $end
+$var wire 1 . S_AXI_AWVALID $end
+$var wire 1 / S_AXI_BREADY $end
+$var wire 1 0 S_AXI_RREADY $end
+$var wire 32 6 S_AXI_WDATA [31:0] $end
+$var wire 4 7 S_AXI_WSTRB [3:0] $end
+$var wire 1 3 S_AXI_WVALID $end
+$var wire 4 8 wr_strb [3:0] $end
+$var wire 1 9 wr_en $end
+$var wire 32 : wr_data [31:0] $end
+$var wire 32 ; wr_addr [31:0] $end
+$var wire 32 < rd_data [31:0] $end
+$var wire 32 = rd_addr [31:0] $end
+$var wire 1 ! S_AXI_WREADY $end
+$var wire 1 " S_AXI_RVALID $end
+$var wire 2 > S_AXI_RRESP [1:0] $end
+$var wire 32 ? S_AXI_RDATA [31:0] $end
+$var wire 1 % S_AXI_BVALID $end
+$var wire 2 @ S_AXI_BRESP [1:0] $end
+$var wire 1 ' S_AXI_AWREADY $end
+$var wire 1 ( S_AXI_ARREADY $end
+$var parameter 32 A ADDR_WIDTH $end
+$var parameter 32 B DATA_WIDTH $end
+$var parameter 32 C NUM_REGS $end
+$scope module read_controller $end
+$var wire 1 ) ACLK $end
+$var wire 1 * ARESETn $end
+$var wire 32 D S_AXI_ARADDR [31:0] $end
+$var wire 1 ( S_AXI_ARREADY $end
+$var wire 1 , S_AXI_ARVALID $end
+$var wire 1 0 S_AXI_RREADY $end
+$var wire 1 E ar_handshake $end
+$var wire 1 F input_addr_valid $end
+$var wire 32 G rd_data [31:0] $end
+$var parameter 32 H ADDR_WIDTH $end
+$var parameter 32 I DATA_WIDTH $end
+$var parameter 2 J DECERR $end
+$var parameter 32 K NUM_REGS $end
+$var parameter 2 L OKAY $end
+$var reg 32 M S_AXI_RDATA [31:0] $end
+$var reg 2 N S_AXI_RRESP [1:0] $end
+$var reg 1 " S_AXI_RVALID $end
+$var reg 1 O ar_pending $end
+$var reg 1 P araddr_valid $end
+$var reg 32 Q rd_addr [31:0] $end
+$upscope $end
+$scope module register_bank $end
+$var wire 1 ) ACLK $end
+$var wire 1 * ARESETn $end
+$var wire 32 R rd_addr [31:0] $end
+$var wire 1 S rd_addr_valid $end
+$var wire 1 T wr_addr_valid $end
+$var wire 4 U wr_strb [3:0] $end
+$var wire 1 9 wr_en $end
+$var wire 32 V wr_data [31:0] $end
+$var wire 32 W wr_addr [31:0] $end
+$var parameter 32 X ADDR_WIDTH $end
+$var parameter 32 Y DATA_WIDTH $end
+$var parameter 32 Z NUM_REGS $end
+$var reg 32 [ rd_data [31:0] $end
+$var integer 32 \ byte_index [31:0] $end
+$var integer 32 ] i [31:0] $end
+$upscope $end
+$scope module write_controller $end
+$var wire 1 ) ACLK $end
+$var wire 1 * ARESETn $end
+$var wire 32 ^ S_AXI_AWADDR [31:0] $end
+$var wire 1 ' S_AXI_AWREADY $end
+$var wire 1 . S_AXI_AWVALID $end
+$var wire 1 / S_AXI_BREADY $end
+$var wire 32 _ S_AXI_WDATA [31:0] $end
+$var wire 1 ! S_AXI_WREADY $end
+$var wire 4 ` S_AXI_WSTRB [3:0] $end
+$var wire 1 3 S_AXI_WVALID $end
+$var wire 1 a aw_handshake $end
+$var wire 1 b selected_addr_valid $end
+$var wire 1 c w_handshake $end
+$var wire 1 d write_complete $end
+$var wire 32 e selected_addr [31:0] $end
+$var parameter 32 f ADDR_WIDTH $end
+$var parameter 32 g DATA_WIDTH $end
+$var parameter 2 h DECERR $end
+$var parameter 32 i NUM_REGS $end
+$var parameter 2 j OKAY $end
+$var reg 2 k S_AXI_BRESP [1:0] $end
+$var reg 1 % S_AXI_BVALID $end
+$var reg 1 l aw_pending $end
+$var reg 32 m awaddr_reg [31:0] $end
+$var reg 1 n w_pending $end
+$var reg 32 o wdata_reg [31:0] $end
+$var reg 32 p wr_addr [31:0] $end
+$var reg 32 q wr_data [31:0] $end
+$var reg 1 9 wr_en $end
+$var reg 4 r wr_strb [3:0] $end
+$var reg 4 s wstrb_reg [3:0] $end
+$upscope $end
+$upscope $end
+$scope task apply_reset $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b0 j
+b10000 i
+b11 h
+b100000 g
+b100000 f
+b10000 Z
+b100000 Y
+b100000 X
+b0 L
+b10000 K
+b11 J
+b100000 I
+b100000 H
+b10000 C
+b100000 B
+b100000 A
+$end
+#0
+$dumpvars
+b0 s
+b1111 r
+b0 q
+b0 p
+b0 o
+0n
+b0 m
+0l
+b0 k
+b0 e
+0d
+0c
+1b
+0a
+b1111 `
+b0 _
+b0 ^
+b10000 ]
+bx \
+b0 [
+b0 W
+b0 V
+b1111 U
+1T
+1S
+b0 R
+b0 Q
+0P
+0O
+b0 N
+b0 M
+b0 G
+1F
+0E
+b0 D
+b0 @
+b0 ?
+b0 >
+b0 =
+b0 <
+b0 ;
+b0 :
+09
+b1111 8
+b1111 7
+b0 6
+b0 5
+b0 4
+03
+b1111 2
+b0 1
+00
+0/
+0.
+b0 -
+0,
+b0 +
+0*
+0)
+1(
+1'
+b0 &
+0%
+b0 $
+b0 #
+0"
+1!
+$end
+#5000
+b10000 ]
+1)
+#10000
+0)
+#15000
+b10000 ]
+1)
+#20000
+0)
+#25000
+b10000 ]
+1)
+#30000
+1*
+0)
+#35000
+1)
+#40000
+b100 ;
+b100 W
+b100 p
+1a
+b100 e
+1.
+b100 -
+b100 5
+b100 ^
+0)
+#45000
+0a
+0'
+1l
+b100 m
+1)
+#50000
+0.
+0)
+#55000
+1)
+#60000
+1'
+b0 m
+0l
+b10000 ]
+0*
+0)
+#65000
+b10000 ]
+1)
+#70000
+0)
+#75000
+b10000 ]
+1)
+#80000
+1*
+0)
+#85000
+1)
+#90000
+19
+1d
+1c
+b10010001101000101011001111000 :
+b10010001101000101011001111000 V
+b10010001101000101011001111000 q
+b1000 ;
+b1000 W
+b1000 p
+1a
+b1000 e
+13
+b10010001101000101011001111000 1
+b10010001101000101011001111000 6
+b10010001101000101011001111000 _
+1.
+b1000 -
+b1000 5
+b1000 ^
+0)
+#95000
+0d
+0c
+0a
+0!
+09
+0'
+1%
+0n
+b1111 s
+b10010001101000101011001111000 o
+0l
+b1000 m
+b100 \
+1)
+#100000
+03
+0.
+0)
+#105000
+1)
+#110000
+1'
+1!
+0%
+b0 s
+b0 o
+b0 m
+b10000 ]
+0*
+0)
+#115000
+b10000 ]
+1)
+#120000
+0)
+#125000
+b10000 ]
+1)
+#130000
+1*
+0)
+#135000
+1)
+#140000
+1E
+1,
+b1000 +
+b1000 4
+b1000 D
+0)
+#145000
+0E
+0(
+1O
+1P
+b1000 =
+b1000 Q
+b1000 R
+1)
+#150000
+0,
+0)
+#155000
+0O
+1"
+1)
+#160000
+1(
+0"
+b0 =
+b0 Q
+b0 R
+0P
+b10000 ]
+0*
+0)
+#165000
+b10000 ]
+1)
+#170000
+0)
+#175000
+b10000 ]
+1)
+#180000
+1*
+0)
+#185000
+1)
+#190000
+0)
+#195000
+1)
+#200000
+0)
+#205000
+1)
+#206000

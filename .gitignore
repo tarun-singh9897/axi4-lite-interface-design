@@ -1,0 +1,19 @@
+# Simulation output
+sim/*.vvp
+
+# RTL backup files
+rtl/*backup*.sv
+rtl/*before_*.sv
+tb/*backup*.sv
+
+# OpenROAD intermediate files
+physical_design/orfs_work/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db

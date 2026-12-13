@@ -1,0 +1,469 @@
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 5_1_grt global_route
+Running global_route.tcl, stage 5_1_grt
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/4_cts.odb
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/4_cts.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     441
+Number of vias:       29
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   axi4_lite_slave
+Die area:                 ( 0 0 ) ( 279520 279520 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     3467
+Number of terminals:      150
+Number of snets:          2
+Number of nets:           2487
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 132.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 103381.
+[INFO DRT-0033] mcon shape region query size = 61636.
+[INFO DRT-0033] met1 shape region query size = 17248.
+[INFO DRT-0033] via shape region query size = 5100.
+[INFO DRT-0033] met2 shape region query size = 3137.
+[INFO DRT-0033] via2 shape region query size = 4080.
+[INFO DRT-0033] met3 shape region query size = 3131.
+[INFO DRT-0033] via3 shape region query size = 4080.
+[INFO DRT-0033] met4 shape region query size = 1240.
+[INFO DRT-0033] via4 shape region query size = 200.
+[INFO DRT-0033] met5 shape region query size = 240.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0078]   Complete 1067 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0081]   Complete 132 unique inst patterns.
+[INFO DRT-0084]   Complete 1757 groups.
+#scanned instances     = 3467
+#unique  instances     = 132
+#stdCellGenAp          = 4418
+#stdCellValidPlanarAp  = 40
+#stdCellValidViaAp     = 3300
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 9279
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:18, elapsed time = 00:00:09, memory = 133.16 (MB), peak = 132.13 (MB)
+Took 10 seconds: pin_access
+set_global_routing_layer_adjustment met1 0.10000000149011612
+set_global_routing_layer_adjustment met2 0.10000000149011612
+set_global_routing_layer_adjustment met3 0.10000000149011612
+set_global_routing_layer_adjustment met4 0.10000000149011612
+set_global_routing_layer_adjustment met5 0.10000000149011612
+global_route -congestion_report_file /project/physical_design/orfs_work/reports/sky130hd/axi4_lite_slave/base/congestion.rpt -congestion_iterations 10 -congestion_report_iter_step 5 -verbose -use_cugr
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 9188
+[INFO GRT-0019] Found 75 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 51
+Design statistics
+Nets:                2487
+Special nets:        2
+Routing layers:      6
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal      22165         19949          10.00%
+met2       Vertical        22358         20123          10.00%
+met3       Horizontal      14849         13364          10.00%
+met4       Vertical         9711          8740          10.00%
+met5       Horizontal       1638          1560          4.76%
+---------------------------------------------------------------
+
+Stage 1: Pattern routing.
+Stage 3: Pattern routing with detours.
+Stage 4: Maze routing on sparsified graph.
+Routing statistics
+Wire length:           274578
+Total via count:       14927
+Total congestion:      0.00
+Min resource:          0.00
+Bottleneck:            (5, 0, 2)
+[INFO GRT-0130] CUGR congestion report:
+Layer   Dir     Resource     Wire Dmd      Via Dmd    Total Dmd  Usage (%)
+--------------------------------------------------------------------------
+li1       V         0.00         0.00         0.00         0.00       0.00
+met1      H     19948.85      5666.00       808.31      6474.31      32.45
+met2      V     20122.59      6368.00       611.75      6979.75      34.69
+met3      H     13363.90      1074.12        86.47      1160.59       8.68
+met4      V      8739.90       475.48        26.76       502.24       5.75
+met5      H      1560.00         0.00         0.00         0.00       0.00
+--------------------------------------------------------------------------
+Total           63735.24     13583.60      1533.29     15116.89      23.72
+[INFO GRT-0018] Total wirelength: 143023 um
+[INFO GRT-0014] Routed nets: 2487
+[INFO GRT-0303] Global routing runtime = 00:00:00
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      2544
+       10 |     +0.0% |       0 |       0 |             0 |      2534
+       20 |     +0.0% |       0 |       0 |             0 |      2524
+       30 |     +0.0% |       0 |       0 |             0 |      2514
+       40 |     +0.0% |       0 |       0 |             0 |      2504
+       50 |     +0.0% |       0 |       0 |             0 |      2494
+       60 |     +0.0% |       0 |       0 |             0 |      2484
+       70 |     +0.0% |       0 |       0 |             0 |      2474
+       80 |     +0.0% |       0 |       0 |             0 |      2464
+       90 |     +0.0% |       0 |       0 |             0 |      2454
+      100 |     +0.0% |       0 |       0 |             0 |      2444
+      110 |     +0.0% |       0 |       0 |             0 |      2434
+      120 |     +0.0% |       0 |       0 |             0 |      2424
+      130 |     +0.0% |       0 |       0 |             0 |      2414
+      140 |     +0.0% |       0 |       0 |             0 |      2404
+      150 |     +0.0% |       0 |       0 |             0 |      2394
+      160 |     +0.0% |       0 |       0 |             0 |      2384
+      170 |     +0.0% |       0 |       0 |             0 |      2374
+      180 |     +0.0% |       0 |       0 |             0 |      2364
+      190 |     +0.0% |       0 |       0 |             0 |      2354
+      200 |     +0.0% |       0 |       0 |             0 |      2344
+      210 |     +0.0% |       0 |       0 |             0 |      2334
+      220 |     +0.0% |       0 |       0 |             0 |      2324
+      230 |     +0.0% |       0 |       0 |             0 |      2314
+      240 |     +0.0% |       0 |       0 |             0 |      2304
+      250 |     +0.0% |       0 |       0 |             0 |      2294
+      260 |     +0.0% |       0 |       0 |             0 |      2284
+      270 |     +0.0% |       0 |       0 |             0 |      2274
+      280 |     +0.0% |       0 |       0 |             0 |      2264
+      290 |     +0.0% |       0 |       0 |             0 |      2254
+      300 |     +0.0% |       0 |       0 |             0 |      2244
+      310 |     +0.0% |       0 |       0 |             0 |      2234
+      320 |     +0.0% |       0 |       0 |             0 |      2224
+      330 |     +0.0% |       0 |       0 |             0 |      2214
+      340 |     +0.0% |       0 |       0 |             0 |      2204
+      350 |     +0.0% |       0 |       0 |             0 |      2194
+      360 |     +0.0% |       0 |       0 |             0 |      2184
+      370 |     +0.0% |       0 |       0 |             0 |      2174
+      380 |     +0.0% |       0 |       0 |             0 |      2164
+      390 |     +0.0% |       0 |       0 |             0 |      2154
+      400 |     +0.0% |       0 |       0 |             0 |      2144
+      410 |     +0.0% |       0 |       0 |             0 |      2134
+      420 |     +0.0% |       0 |       0 |             0 |      2124
+      430 |     +0.0% |       0 |       0 |             0 |      2114
+      440 |     +0.0% |       0 |       0 |             0 |      2104
+      450 |     +0.0% |       0 |       0 |             0 |      2094
+      460 |     +0.0% |       0 |       0 |             0 |      2084
+      470 |     +0.0% |       0 |       0 |             0 |      2074
+      480 |     +0.0% |       0 |       0 |             0 |      2064
+      490 |     +0.0% |       0 |       0 |             0 |      2054
+      500 |     +0.0% |       0 |       0 |             0 |      2044
+      510 |     +0.0% |       0 |       0 |             0 |      2034
+      520 |     +0.0% |       0 |       0 |             0 |      2024
+      530 |     +0.0% |       0 |       0 |             0 |      2014
+      540 |     +0.0% |       0 |       0 |             0 |      2004
+      550 |     +0.0% |       0 |       0 |             0 |      1994
+      560 |     +0.0% |       0 |       0 |             0 |      1984
+      570 |     +0.0% |       0 |       0 |             0 |      1974
+      580 |     +0.0% |       0 |       0 |             0 |      1964
+      590 |     +0.0% |       0 |       0 |             0 |      1954
+      600 |     +0.0% |       0 |       0 |             0 |      1944
+      610 |     +0.0% |       0 |       0 |             0 |      1934
+      620 |     +0.0% |       0 |       0 |             0 |      1924
+      630 |     +0.0% |       0 |       0 |             0 |      1914
+      640 |     +0.0% |       0 |       0 |             0 |      1904
+      650 |     +0.0% |       0 |       0 |             0 |      1894
+      660 |     +0.0% |       0 |       0 |             0 |      1884
+      670 |     +0.0% |       0 |       0 |             0 |      1874
+      680 |     +0.0% |       0 |       0 |             0 |      1864
+      690 |     +0.0% |       0 |       0 |             0 |      1854
+      700 |     +0.0% |       0 |       0 |             0 |      1844
+      710 |     +0.0% |       0 |       0 |             0 |      1834
+      720 |     +0.0% |       0 |       0 |             0 |      1824
+      730 |     +0.0% |       0 |       0 |             0 |      1814
+      740 |     +0.0% |       0 |       0 |             0 |      1804
+      750 |     +0.0% |       0 |       0 |             0 |      1794
+      760 |     +0.0% |       0 |       0 |             0 |      1784
+      770 |     +0.0% |       0 |       0 |             0 |      1774
+      780 |     +0.0% |       0 |       0 |             0 |      1764
+      790 |     +0.0% |       0 |       0 |             0 |      1754
+      800 |     +0.0% |       0 |       0 |             0 |      1744
+      810 |     +0.0% |       0 |       0 |             0 |      1734
+      820 |     +0.0% |       0 |       0 |             0 |      1724
+      830 |     +0.0% |       0 |       0 |             0 |      1714
+      840 |     +0.0% |       0 |       0 |             0 |      1704
+      850 |     +0.0% |       0 |       0 |             0 |      1694
+      860 |     +0.0% |       0 |       0 |             0 |      1684
+      870 |     +0.0% |       0 |       0 |             0 |      1674
+      880 |     +0.0% |       0 |       0 |             0 |      1664
+      890 |     +0.0% |       0 |       0 |             0 |      1654
+      900 |     +0.0% |       0 |       0 |             0 |      1644
+      910 |     +0.0% |       0 |       0 |             0 |      1634
+      920 |     +0.0% |       0 |       0 |             0 |      1624
+      930 |     +0.0% |       0 |       0 |             0 |      1614
+      940 |     +0.0% |       0 |       0 |             0 |      1604
+      950 |     +0.0% |       0 |       0 |             0 |      1594
+      960 |     +0.0% |       0 |       0 |             0 |      1584
+      970 |     +0.0% |       0 |       0 |             0 |      1574
+      980 |     +0.0% |       0 |       0 |             0 |      1564
+      990 |     +0.0% |       0 |       0 |             0 |      1554
+     1000 |     +0.0% |       0 |       0 |             0 |      1544
+     1010 |     +0.0% |       0 |       0 |             0 |      1534
+     1020 |     +0.0% |       0 |       0 |             0 |      1524
+     1030 |     +0.0% |       0 |       0 |             0 |      1514
+     1040 |     +0.0% |       0 |       0 |             0 |      1504
+     1050 |     +0.0% |       0 |       0 |             0 |      1494
+     1060 |     +0.0% |       0 |       0 |             0 |      1484
+     1070 |     +0.0% |       0 |       0 |             0 |      1474
+     1080 |     +0.0% |       0 |       0 |             0 |      1464
+     1090 |     +0.0% |       0 |       0 |             0 |      1454
+     1100 |     +0.0% |       0 |       0 |             0 |      1444
+     1110 |     +0.0% |       0 |       0 |             0 |      1434
+     1120 |     +0.0% |       0 |       0 |             0 |      1424
+     1130 |     +0.0% |       0 |       0 |             0 |      1414
+     1140 |     +0.0% |       0 |       0 |             0 |      1404
+     1150 |     +0.0% |       0 |       0 |             0 |      1394
+     1160 |     +0.0% |       0 |       0 |             0 |      1384
+     1170 |     +0.0% |       0 |       0 |             0 |      1374
+     1180 |     +0.0% |       0 |       0 |             0 |      1364
+     1190 |     +0.0% |       0 |       0 |             0 |      1354
+     1200 |     +0.0% |       0 |       0 |             0 |      1344
+     1210 |     +0.0% |       0 |       0 |             0 |      1334
+     1220 |     +0.0% |       0 |       0 |             0 |      1324
+     1230 |     +0.0% |       0 |       0 |             0 |      1314
+     1240 |     +0.0% |       0 |       0 |             0 |      1304
+     1250 |     +0.0% |       0 |       0 |             0 |      1294
+     1260 |     +0.0% |       0 |       0 |             0 |      1284
+     1270 |     +0.0% |       0 |       0 |             0 |      1274
+     1280 |     +0.0% |       0 |       0 |             0 |      1264
+     1290 |     +0.0% |       0 |       0 |             0 |      1254
+     1300 |     +0.0% |       0 |       0 |             0 |      1244
+     1310 |     +0.0% |       0 |       0 |             0 |      1234
+     1320 |     +0.0% |       0 |       0 |             0 |      1224
+     1330 |     +0.0% |       0 |       0 |             0 |      1214
+     1340 |     +0.0% |       0 |       0 |             0 |      1204
+     1350 |     +0.0% |       0 |       0 |             0 |      1194
+     1360 |     +0.0% |       0 |       0 |             0 |      1184
+     1370 |     +0.0% |       0 |       0 |             0 |      1174
+     1380 |     +0.0% |       0 |       0 |             0 |      1164
+     1390 |     +0.0% |       0 |       0 |             0 |      1154
+     1400 |     +0.0% |       0 |       0 |             0 |      1144
+     1410 |     +0.0% |       0 |       0 |             0 |      1134
+     1420 |     +0.0% |       0 |       0 |             0 |      1124
+     1430 |     +0.0% |       0 |       0 |             0 |      1114
+     1440 |     +0.0% |       0 |       0 |             0 |      1104
+     1450 |     +0.0% |       0 |       0 |             0 |      1094
+     1460 |     +0.0% |       0 |       0 |             0 |      1084
+     1470 |     +0.0% |       0 |       0 |             0 |      1074
+     1480 |     +0.0% |       0 |       0 |             0 |      1064
+     1490 |     +0.0% |       0 |       0 |             0 |      1054
+     1500 |     +0.0% |       0 |       0 |             0 |      1044
+     1510 |     +0.0% |       0 |       0 |             0 |      1034
+     1520 |     +0.0% |       0 |       0 |             0 |      1024
+     1530 |     +0.0% |       0 |       0 |             0 |      1014
+     1540 |     +0.0% |       0 |       0 |             0 |      1004
+     1550 |     +0.0% |       0 |       0 |             0 |       994
+     1560 |     +0.0% |       0 |       0 |             0 |       984
+     1570 |     +0.0% |       0 |       0 |             0 |       974
+     1580 |     +0.0% |       0 |       0 |             0 |       964
+     1590 |     +0.0% |       0 |       0 |             0 |       954
+     1600 |     +0.0% |       0 |       0 |             0 |       944
+     1610 |     +0.0% |       0 |       0 |             0 |       934
+     1620 |     +0.0% |       0 |       0 |             0 |       924
+     1630 |     +0.0% |       0 |       0 |             0 |       914
+     1640 |     +0.0% |       0 |       0 |             0 |       904
+     1650 |     +0.0% |       0 |       0 |             0 |       894
+     1660 |     +0.0% |       0 |       0 |             0 |       884
+     1670 |     +0.0% |       0 |       0 |             0 |       874
+     1680 |     +0.0% |       0 |       0 |             0 |       864
+     1690 |     +0.0% |       0 |       0 |             0 |       854
+     1700 |     +0.0% |       0 |       0 |             0 |       844
+     1710 |     +0.0% |       0 |       0 |             0 |       834
+     1720 |     +0.0% |       0 |       0 |             0 |       824
+     1730 |     +0.0% |       0 |       0 |             0 |       814
+     1740 |     +0.0% |       0 |       0 |             0 |       804
+     1750 |     +0.0% |       0 |       0 |             0 |       794
+     1760 |     +0.0% |       0 |       0 |             0 |       784
+     1770 |     +0.0% |       0 |       0 |             0 |       774
+     1780 |     +0.0% |       0 |       0 |             0 |       764
+     1790 |     +0.0% |       0 |       0 |             0 |       754
+     1800 |     +0.0% |       0 |       0 |             0 |       744
+     1810 |     +0.0% |       0 |       0 |             0 |       734
+     1820 |     +0.0% |       0 |       0 |             0 |       724
+     1830 |     +0.0% |       0 |       0 |             0 |       714
+     1840 |     +0.0% |       0 |       0 |             0 |       704
+     1850 |     +0.0% |       0 |       0 |             0 |       694
+     1860 |     +0.0% |       0 |       0 |             0 |       684
+     1870 |     +0.0% |       0 |       0 |             0 |       674
+     1880 |     +0.0% |       0 |       0 |             0 |       664
+     1890 |     +0.0% |       0 |       0 |             0 |       654
+     1900 |     +0.0% |       0 |       0 |             0 |       644
+     1910 |     +0.0% |       0 |       0 |             0 |       634
+     1920 |     +0.0% |       0 |       0 |             0 |       624
+     1930 |     +0.0% |       0 |       0 |             0 |       614
+     1940 |     +0.0% |       0 |       0 |             0 |       604
+     1950 |     +0.0% |       0 |       0 |             0 |       594
+     1960 |     +0.0% |       0 |       0 |             0 |       584
+     1970 |     +0.0% |       0 |       0 |             0 |       574
+     1980 |     +0.0% |       0 |       0 |             0 |       564
+     1990 |     +0.0% |       0 |       0 |             0 |       554
+     2000 |     +0.0% |       0 |       0 |             0 |       544
+     2010 |     +0.0% |       0 |       0 |             0 |       534
+     2020 |     +0.0% |       0 |       0 |             0 |       524
+     2030 |     +0.0% |       0 |       0 |             0 |       514
+     2040 |     +0.0% |       0 |       0 |             0 |       504
+     2050 |     +0.0% |       0 |       0 |             0 |       494
+     2060 |     +0.0% |       0 |       0 |             0 |       484
+     2070 |     +0.0% |       0 |       0 |             0 |       474
+     2080 |     +0.0% |       0 |       0 |             0 |       464
+     2090 |     +0.0% |       0 |       0 |             0 |       454
+     2100 |     +0.0% |       0 |       0 |             0 |       444
+     2110 |     +0.0% |       0 |       0 |             0 |       434
+     2120 |     +0.0% |       0 |       0 |             0 |       424
+     2130 |     +0.0% |       0 |       0 |             0 |       414
+     2140 |     +0.0% |       0 |       0 |             0 |       404
+     2150 |     +0.0% |       0 |       0 |             0 |       394
+     2160 |     +0.0% |       0 |       0 |             0 |       384
+     2170 |     +0.0% |       0 |       0 |             0 |       374
+     2180 |     +0.0% |       0 |       0 |             0 |       364
+     2190 |     +0.0% |       0 |       0 |             0 |       354
+     2200 |     +0.0% |       0 |       0 |             0 |       344
+     2210 |     +0.0% |       0 |       0 |             0 |       334
+     2220 |     +0.0% |       0 |       0 |             0 |       324
+     2230 |     +0.0% |       0 |       0 |             0 |       314
+     2240 |     +0.0% |       0 |       0 |             0 |       304
+     2250 |     +0.0% |       0 |       0 |             0 |       294
+     2260 |     +0.0% |       0 |       0 |             0 |       284
+     2270 |     +0.0% |       0 |       0 |             0 |       274
+     2280 |     +0.0% |       0 |       0 |             0 |       264
+     2290 |     +0.0% |       0 |       0 |             0 |       254
+     2300 |     +0.0% |       0 |       0 |             0 |       244
+     2310 |     +0.0% |       0 |       0 |             0 |       234
+     2320 |     +0.0% |       0 |       0 |             0 |       224
+     2330 |     +0.0% |       0 |       0 |             0 |       214
+     2340 |     +0.0% |       0 |       0 |             0 |       204
+     2350 |     +0.0% |       0 |       0 |             0 |       194
+     2360 |     +0.0% |       0 |       0 |             0 |       184
+     2370 |     +0.0% |       0 |       0 |             0 |       174
+     2380 |     +0.0% |       0 |       0 |             0 |       164
+     2390 |     +0.0% |       0 |       0 |             0 |       154
+     2400 |     +0.0% |       0 |       0 |             0 |       144
+     2410 |     +0.0% |       0 |       0 |             0 |       134
+     2420 |     +0.0% |       0 |       0 |             0 |       124
+     2430 |     +0.0% |       0 |       0 |             0 |       114
+     2440 |     +0.0% |       0 |       0 |             0 |       104
+     2450 |     +0.0% |       0 |       0 |             0 |        94
+     2460 |     +0.0% |       0 |       0 |             0 |        84
+     2470 |     +0.0% |       0 |       0 |             0 |        74
+     2480 |     +0.0% |       0 |       0 |             0 |        64
+     2490 |     +0.0% |       0 |       0 |             0 |        54
+     2500 |     +0.0% |       0 |       0 |             0 |        44
+     2510 |     +0.0% |       0 |       0 |             0 |        34
+     2520 |     +0.0% |       0 |       0 |             0 |        24
+     2530 |     +0.0% |       0 |       0 |             0 |        14
+     2540 |     +0.0% |       0 |       0 |             0 |         4
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.16s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 45.8%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 68230.0 -> 68230.0 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.01s
+global_route -end_incremental -congestion_report_file /project/physical_design/orfs_work/reports/sky130hd/axi4_lite_slave/base/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.12s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.02s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 45.8%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 68230.0 -> 68230.0 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.01s
+check_placement -placeable -verbose
+global_route -end_incremental -congestion_report_file /project/physical_design/orfs_work/reports/sky130hd/axi4_lite_slave/base/congestion_post_repair_timing.rpt
+estimate_parasitics
+global_route -start_incremental
+global_route -end_incremental -congestion_report_file /project/physical_design/orfs_work/reports/sky130hd/axi4_lite_slave/base/congestion_post_recover_power.rpt
+Repair antennas...
+[INFO GRT-0012] Found 0 antenna violations.
+check_placement -placeable -verbose
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Estimate parasitics...
+estimate_parasitics
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 34866 um^2 46% utilization.
+[INFO FLW-0007] clock ACLK period 10.000000
+[INFO FLW-0008] Clock ACLK period 4.942
+[INFO FLW-0009] Clock ACLK slack 4.798
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 1402
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/5_1_grt.sdc
+write_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/5_1_grt.odb
+Elapsed time: 0:14.52[h:]min:sec. CPU time: user 27.10 sys 0.15 (187%). Peak memory: 207608KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_1_grt                .odb         14       27     1.88      202 99d00c8859
+5_1_grt                .sdc                                       ae3ba33208

@@ -1,0 +1,145 @@
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 6_1_fill density_fill
+Running density_fill.tcl, stage 6_1_fill
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/5_route.odb
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/5_route.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+exec cp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/5_route.sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_1_fill.sdc
+exec cp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/5_route.odb /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_1_fill.odb
+Elapsed time: 0:00.29[h:]min:sec. CPU time: user 0.22 sys 0.07 (98%). Peak memory: 115092KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_1_fill               .odb          0        0     1.00      112 eaada5c289
+6_1_fill               .sdc                                       ae3ba33208
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 6_report final_report
+Running final_report.tcl, stage 6_report
+read_liberty /project/physical_design/orfs_work/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_1_fill.odb
+read_sdc /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+write_sdc -no_timestamp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_final.sdc
+write_db /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_final.odb
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:00.39[h:]min:sec. CPU time: user 0.40 sys 0.06 (116%). Peak memory: 33020KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation axi4_lite_slave (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 11669 rc segments
+[INFO RCX-0439] Coupling Cap extraction axi4_lite_slave ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 55% of 23031 wires extracted
+[INFO RCX-0442] 100% of 23031 wires extracted
+[INFO RCX-0045] Extract 2487 nets, 14155 rsegs, 14155 caps, 24905 ccs
+[INFO RCX-0443] 2487 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 6.26e-03 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 1.79e-05 V
+Worstcase IR drop: 1.36e-04 V
+Percentage drop  : 0.01 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 6.26e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 1.37e-04 V
+Average voltage  : 1.59e-05 V
+Average IR drop  : 1.59e-05 V
+Worstcase IR drop: 1.37e-04 V
+Percentage drop  : 0.01 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                              6795   41209.52
+  Tap cell                               1030    1288.74
+  Clock buffer                            109    2227.14
+  Timing Repair Buffer                    210    1025.98
+  Inverter                                 16      60.06
+  Clock inverter                           22     225.22
+  Sequential cell                         652   16316.90
+  Multi-Input combinational cell         1428   13721.91
+  Total                                 10262   76075.46
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 34866 um^2 46% utilization.
+Elapsed time: 0:03.80[h:]min:sec. CPU time: user 3.85 sys 0.30 (108%). Peak memory: 228044KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             0        0     1.18       32 N/A
+cp /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef /project/physical_design/orfs_work/objects/sky130hd/axi4_lite_slave/base/klayout_tech.lef
+/opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/util/generate_klayout_tech.py \
+	--template /OpenROAD-flow-scripts/flow/platforms/sky130hd/sky130hd.lyt \
+	--output /project/physical_design/orfs_work/objects/sky130hd/axi4_lite_slave/base/klayout.lyt \
+	--lef-files /project/physical_design/orfs_work/objects/sky130hd/axi4_lite_slave/base/klayout_tech.lef /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef   \
+	--map-files  \
+	
+/opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /project/physical_design/orfs_work/logs/sky130hd/axi4_lite_slave/base/6_1_merge.log --tee -- \
+        /opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/util/def2stream.py \
+        --design-name=axi4_lite_slave \
+        --in-def=/project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_final.def \
+        --in-files="/OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds  " \
+        --seal-file="" \
+        --out-file=/project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_1_merged.gds \
+        --tech-file=/project/physical_design/orfs_work/objects/sky130hd/axi4_lite_slave/base/klayout.lyt \
+        --layer-map=
+[INFO] Reporting cells prior to loading DEF ...
+	/OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
+Elapsed time: 0:00.48[h:]min:sec. CPU time: user 0.30 sys 0.08 (78%). Peak memory: 113600KB.
+cp /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_1_merged.gds /project/physical_design/orfs_work/results/sky130hd/axi4_lite_slave/base/6_final.gds
+/project/physical_design/orfs_work/logs/sky130hd/axi4_lite_slave/base
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        0     0.96       56 5caf54669e
+1_2_yosys              .v            4        5     0.99       63 6db72e99cb
+1_2_yosys              .sdc                                       a9dccea9b2
+1_synth                .odb          0        0     1.00      109 bbfb1ddf0f
+1_synth                .sdc                                       c7b3bcb04e
+2_1_floorplan          .odb          0        1     1.05      144 772a6c943e
+2_1_floorplan          .sdc                                       c7b3bcb04e
+2_2_floorplan_macro    .odb          0        0     1.00      104 772a6c943e
+2_2_floorplan_macro    .sdc                                       c7b3bcb04e
+2_3_floorplan_tapcell  .odb          0        0     0.96      104 67ab639e14
+2_3_floorplan_tapcell  .sdc                                       c7b3bcb04e
+2_4_floorplan_pdn      .odb          0        0     0.97      112 2170362753
+2_4_floorplan_pdn      .sdc                                       c7b3bcb04e
+3_1_place_gp_skip_io   .odb          0        1     1.25      111 2b4fdfd3c5
+3_1_place_gp_skip_io   .sdc                                       c7b3bcb04e
+3_2_place_iop          .odb          0        0     1.00      106 1e2da79f5c
+3_2_place_iop          .sdc                                       c7b3bcb04e
+3_3_place_gp           .odb          2        3     1.20      259 4379a573fb
+3_3_place_gp           .sdc                                       c7b3bcb04e
+3_4_place_resized      .odb          1        1     1.10      230 4379a573fb
+3_4_place_resized      .sdc                                       c7b3bcb04e
+3_5_place_dp           .odb          1        1     1.10      232 4d58e0a8ad
+3_5_place_dp           .sdc                                       c7b3bcb04e
+4_1_cts                .odb          0        0     1.12       31 a0c38d123e
+4_1_cts                .sdc                                       ae3ba33208
+4_rsz_lec                            0        0     1.12       31 N/A
+5_1_grt                .odb         14       27     1.88      202 99d00c8859
+5_1_grt                .sdc                                       ae3ba33208
+5_2_route              .odb         86      152     1.76      515 79101937dc
+5_2_route              .sdc                                       ae3ba33208
+5_3_fillcell           .odb          0        0     0.97      121 eaada5c289
+5_3_fillcell           .sdc                                       ae3ba33208
+6_1_fill               .odb          0        0     1.00      112 eaada5c289
+6_1_fill               .sdc                                       ae3ba33208
+6_1_merge                            0        0     0.79      110 N/A
+6_final_lec            .v            0        0     1.18       32 d5a89cc0cf
+6_report                             0        0     1.18       32 N/A
+write_binary_libs                    0        0     0.97       78 N/A
+Total                              108      196     1.68      515
