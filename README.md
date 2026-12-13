@@ -148,16 +148,42 @@ The final physical-design reports provide the following results:
 
 | Parameter | Result |
 |---|---:|
-| Final area | 34,866 µm² |
-| Final utilization | 46% |
+| Final standard-cell area | 34,865.9 µm² |
+| Final utilization | 45.83% |
 | Minimum clock period | 5.11 ns |
-| Maximum frequency | 195.70 MHz |
-| Worst slack | +4.89 ns |
-| WNS | 0 ns |
-| TNS | 0 ns |
-| Total estimated power | 6.26 mW |
+| Maximum frequency | 195.696 MHz |
+| Setup WNS | +4.89002 ns |
+| Hold WNS | +0.288419 ns |
+| Setup TNS | 0 ns |
+| Hold TNS | 0 ns |
+| Total estimated power | 6.25739 mW |
 
 **Power estimation note:** The reported power is an OpenROAD vectorless estimate. It is not based on VCD-annotated simulation activity and should not be interpreted as measured or activity-based power.
+
+## Physical Verification
+
+The final GDSII layout was subjected to additional physical verification using KLayout and the Sky130HD verification decks.
+
+| Verification | Result | Details |
+|---|---|---|
+| KLayout DRC | PASS | 0 violations in enabled BEOL and off-grid/angle rule groups |
+| KLayout LVS | PASS | Extracted layout and CDL reference netlists match |
+| IR-drop analysis | PASS | Worst reported VDD drop: approximately 0.000136 V |
+
+**DRC scope note:** The Sky130HD DRC deck used for this run had FEOL checks disabled. Therefore, the zero-violation result applies only to the enabled BEOL and off-grid/angle checks; it is not a complete foundry signoff DRC result.
+
+**LVS result:** KLayout reported `Congratulations! Netlists match.` for the `axi4_lite_slave` top-level design.
+
+### Physical Verification Artifacts
+
+The generated verification files are stored in `physical_design/verification/`:
+
+| File | Description |
+|---|---|
+| `axi4_lite_drc.lyrdb` | KLayout DRC report database |
+| `axi4_lite_lvs.lyrdb` | KLayout LVS report database |
+| `axi4_lite_slave_final.cdl` | Design-level extracted CDL |
+
 
 ## Physical Layout
 
@@ -239,6 +265,6 @@ axi4-lite-interface-design/
 
 ## Project Status
 
-**Completed:** RTL design, functional simulation, randomized verification, synthesis, physical implementation, timing analysis, and final GDSII generation.
+**Completed:** RTL design, directed and randomized functional verification, synthesis, Sky130HD RTL-to-GDSII implementation, timing analysis, vectorless power estimation, IR-drop analysis, KLayout DRC checks in the enabled rule groups, and successful KLayout LVS netlist matching.
 
 ---
