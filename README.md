@@ -1,7 +1,5 @@
 # AXI4-Lite Slave Interface Design and RTL-to-GDSII Implementation
-
 A parameterized AXI4-Lite Slave Interface designed using SystemVerilog, verified through simulation, synthesized using Yosys, and physically implemented using OpenROAD with the Sky130HD standard-cell library.
-
 ## Project Overview
 
 This project implements a 32-bit AXI4-Lite slave interface with a memory-mapped register bank containing 16 configurable 32-bit registers.
